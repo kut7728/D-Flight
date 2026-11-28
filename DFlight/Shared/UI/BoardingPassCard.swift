@@ -119,11 +119,11 @@ struct BoardingPassCard: View {
 
     private var planeLine: some View {
         HStack(spacing: 4) {
-            DashedRule()
+            HairlineRule()
             Image(systemName: "airplane")
                 .font(.subheadline)
                 .foregroundStyle(Color("CardText"))
-            DashedRule()
+            HairlineRule()
         }
         .frame(maxWidth: .infinity)
         .frame(height: 16)
@@ -165,10 +165,10 @@ struct BoardingPassCard: View {
         }
     }
 
-    /// 절취선. 반원 홈은 화면 배경색으로 덮어 뚫린 것처럼 보이게 한다.
+    /// 절취선(실선 헤어라인). 반원 홈은 화면 배경색으로 덮어 뚫린 것처럼 보이게 한다.
     private var perforation: some View {
         ZStack {
-            DashedRule()
+            HairlineRule()
                 .padding(.horizontal, 12)
             HStack {
                 notch
@@ -452,17 +452,11 @@ private struct ClockBlock: View {
     }
 }
 
-private struct DashedRule: View {
+private struct HairlineRule: View {
     var body: some View {
-        GeometryReader { geo in
-            Path { path in
-                let y = geo.size.height / 2
-                path.move(to: CGPoint(x: 0, y: y))
-                path.addLine(to: CGPoint(x: geo.size.width, y: y))
-            }
-            .stroke(Color("CardSecondary"), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
-        }
-        .frame(height: 1)
+        Rectangle()
+            .fill(Color("CardSecondary").opacity(0.35))
+            .frame(height: 1)
     }
 }
 

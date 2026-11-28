@@ -276,6 +276,7 @@ private struct UpcomingFlightRow: View {
             DDayLabel(flight: flight.flight, now: now, departureDate: flight.departureDate)
                 .font(.headline.bold())
                 .monospacedDigit()
+                .foregroundStyle(Color("AccentColor"))
                 .frame(minWidth: 52, alignment: .leading)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: flight.enteredFlightNumber)
