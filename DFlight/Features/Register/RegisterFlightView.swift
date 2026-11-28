@@ -163,12 +163,32 @@ private struct RegisterFlightContent: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("편명", text: $model.flightNumber)
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-                        .keyboardType(.asciiCapable)
-                        .submitLabel(.search)
-                        .onSubmit { Task { await model.search() } }
+                    // 찾기 버튼을 편명 입력과 한 행에 둔다. 버튼만 따로 한 섹션을 차지하지 않게 한다.
+                    HStack(spacing: 12) {
+                        TextField("편명", text: $model.flightNumber)
+                            .textInputAutocapitalization(.characters)
+                            .autocorrectionDisabled()
+                            .keyboardType(.asciiCapable)
+                            .submitLabel(.search)
+                            .onSubmit { Task { await model.search() } }
+                        Button {
+                            Task { await model.search() }
+                        } label: {
+                            if model.isSearching {
+                                ProgressView()
+                            } else {
+                                // 다크 모드 accent(#8AB8FF) 위 흰 글자는 대비가 낮아 배경색 글자를 쓴다.
+                                Text("찾기")
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(model.canSearch ? Color(.systemBackground) : Color.secondary)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.capsule)
+                        .controlSize(.small)
+                        .disabled(!model.canSearch)
+                    }
+                    .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
                     DatePicker(
                         "출발 날짜",
                         selection: $model.departureDate,
@@ -177,20 +197,6 @@ private struct RegisterFlightContent: View {
                     )
                 } footer: {
                     Text("출발 공항 현지 날짜 기준. 시차 때문에 이 기기의 날짜와 다를 수 있습니다.")
-                }
-                Section {
-                    Button {
-                        Task { await model.search() }
-                    } label: {
-                        if model.isSearching {
-                            ProgressView()
-                                .frame(maxWidth: .infinity)
-                        } else {
-                            Text("찾기")
-                                .frame(maxWidth: .infinity)
-                        }
-                    }
-                    .disabled(!model.canSearch)
                 }
                 result
             }
